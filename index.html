@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドゥームズデイ図鑑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #121316;
+    --surface: #1b1d22;
+    --surface-2: #24272f;
+    --ink: #f5f6f8;
+    --ink-sub: #9ea4b0;
+    --red: #e60012;
+    --blue: #0078ff;
+    --yellow: #ffcc00;
+    --green: #00b85c;
+    --border: #323642;
+    --r-lg: 14px;
+    --r-md: 10px;
+    --r-pill: 999px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+    font-size: 13px;
+    padding-bottom: 56px;
+  }
+
+  /* ===== 任天堂風シンプル・フラットヘッダー ===== */
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #16181d;
+    border-bottom: 2px solid var(--border);
+  }
+  .top-in {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .top-row1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .btn-ui {
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 2px solid var(--border);
+    border-radius: var(--r-pill);
+    padding: 6px 12px;
+    font: 900 11.5px/1 inherit;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-ui:hover { border-color: #fff; }
+  .btn-ui:active { transform: translateY(1px); }
+  .btn-ui[hidden] { display: none; }
+
+  .logo {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .toggle-btn.on {
+    background: var(--yellow);
+    color: #111;
+    border-color: var(--yellow);
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs a {
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface-2);
+    padding: 7px 14px;
+    border-radius: var(--r-pill);
+    font-weight: 900;
+    font-size: 12px;
+    border: 2px solid transparent;
+    white-space: nowrap;
+    flex: none;
+  }
+  nav.tabs a:hover { border-color: var(--border); }
+  nav.tabs a.active {
+    background: var(--red);
+    color: #fff;
+  }
+
+  @media (max-width: 780px) {
+    .top-in { padding: 6px 10px; gap: 6px; }
+    .top-row1 { width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .top-row1::-webkit-scrollbar { display: none; }
+    nav.tabs { width: 100%; margin-left: 0; }
+    nav.tabs a { padding: 6px 11px; font-size: 11px; }
+  }
+
+  /* 画像のみモード（でっかい写真だけにする） */
+  .hide-labels .pic-tile span,
+  .hide-labels .pic-tile small,
+  .hide-labels .c-body,
+  .hide-labels .rank-tile span,
+  .hide-labels .team-tile span,
+  .hide-labels .team-tile small {
+    display: none;
+  }
+  .hide-labels .pic-tile img {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 0;
+  }
+  .hide-labels .pic-tile {
+    width: auto;
+    padding: 6px;
+  }
+  .hide-labels .team-tile {
+    width: auto;
+    padding: 6px;
+  }
+  .hide-labels .team-tile img {
+    width: 164px;
+    height: 98px;
+    margin-bottom: 0;
+  }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 16px; }
+
+  .sec-head {
+    font-size: 21px;
+    font-weight: 900;
+    margin: 34px 0 16px;
+    padding-left: 14px;
+    border-left: 6px solid var(--red);
+    color: #fff;
+  }
+
+
+  /* ===== 画面下の端に置く、押しやすい大きな丸い戻るボタン ===== */
+  .fab-back {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    border: 4px solid #fff;
+    font: 900 26px/1 inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .fab-back:hover { transform: scale(1.07); background: #ff1e38; }
+  .fab-back:active { transform: scale(0.95); }
+  .fab-back[hidden] { display: none; }
+
+  /* ===== 任天堂Switch風 でっかいメニューボタン ===== */
+  .menu-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  @media (max-width: 860px) { .menu-bar { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+  @media (max-width: 520px) { .menu-bar { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+  .menu-btn {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 16px;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  .menu-btn:hover { border-color: var(--yellow); transform: translateY(-3px); }
+  .menu-btn:active { transform: translateY(1px); }
+  .menu-btn .m-top { display: flex; justify-content: space-between; align-items: center; }
+  .menu-btn .m-dot { width: 15px; height: 15px; border-radius: 50%; }
+  .menu-btn .m-num { font-size: 12px; color: var(--ink-sub); font-weight: 900; }
+  .menu-btn strong { font-size: 18px; font-weight: 900; margin-top: 12px; display: block; }
+
+  /* ===== パネル共通（ゆとりある余白） ===== */
+  .panel {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+  .panel-title {
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  /* ===== 30秒でわかる超あらすじ（4コマでっかい画像図） ===== */
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; gap: 14px; } }
+
+  .story-step {
+    background: var(--surface-2);
+    border-radius: var(--r-lg);
+    padding: 16px;
+  }
+  .step-cap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 900;
+  }
+  .step-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: var(--r-pill);
+    flex: none;
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .step-arrow {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--yellow);
+    text-align: center;
+    line-height: 1.25;
+  }
+  .step-arrow small { display: block; font-size: 11px; color: var(--ink-sub); }
+
+  /* ===== でっかい画像タイル（敷き詰めない・広々配置） ===== */
+  .pic-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 10px 8px;
+    width: 132px;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  @media (max-width: 520px) {
+    .pic-tile { width: 112px; padding: 8px 6px; }
+  }
+  .pic-tile:hover { border-color: var(--yellow); transform: translateY(-3px); }
+  .pic-tile img {
+    width: 108px;
+    height: 108px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #000;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 520px) {
+    .pic-tile img { width: 92px; height: 92px; }
+  }
+  .pic-tile.boss-bd { border-color: var(--red); }
+  .pic-tile.ally-bd { border-color: var(--blue); }
+  .pic-tile.key-bd  { border-color: var(--yellow); }
+  .pic-tile small { font-size: 10px; color: var(--yellow); font-weight: 900; line-height: 1.2; margin-bottom: 2px; }
+  .pic-tile span { font-size: 11.5px; font-weight: 900; line-height: 1.2; word-break: break-word; }
+
+  /* ===== 全体勢力図（広々2分割VS） ===== */
+  .vs-layout {
+    display: grid;
+    grid-template-columns: 1fr auto 1.4fr;
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 920px) { .vs-layout { grid-template-columns: 1fr; gap: 14px; } }
+
+  .side-box {
+    background: var(--surface-2);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    border-top: 5px solid var(--border);
+  }
+  .side-box.red-top  { border-top-color: var(--red); }
+  .side-box.blue-top { border-top-color: var(--blue); }
+
+  .side-label {
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: var(--ink-sub);
+  }
+  .vs-mid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--red);
+    padding: 4px;
+  }
+
+  .tile-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .squad-sub {
+    margin-bottom: 18px;
+  }
+  .squad-sub:last-child { margin-bottom: 0; }
+  .squad-sub-title {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 10px;
+  }
+  .squad-sub-title:hover { color: var(--yellow); }
+
+  /* 6陣営マップ（広々グリッド） */
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 520px) { .faction-grid { grid-template-columns: 1fr; } }
+  .faction-card {
+    background: var(--surface-2);
+    border-radius: var(--r-lg);
+    padding: 16px;
+  }
+  .faction-card h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  /* ===== チーム一覧 ===== */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .team-card {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+  }
+  .team-card:hover { border-color: var(--yellow); }
+  .team-card img { width: 100%; height: 145px; object-fit: cover; display: block; background: #000; }
+  .team-card strong { display: block; padding: 14px 16px; font-size: 15px; font-weight: 900; }
+
+  /* ===== キャラカード（全キャラ・ピックアップ） ===== */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 520px) { .char-grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+  .char-card {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .char-card:hover { border-color: var(--yellow); }
+  .thumb { position: relative; aspect-ratio: 4/3; background: #000; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rk-badge {
+    position: absolute; top: 8px; right: 8px;
+    padding: 4px 10px; border-radius: var(--r-pill);
+    font-size: 11px; font-weight: 900; color: #fff;
+    background: rgba(18, 19, 22, 0.88);
+  }
+  .c-body { padding: 12px 14px; }
+  .c-ep { font-size: 11px; font-weight: 900; color: var(--yellow); margin-bottom: 3px; }
+  .c-name { font-size: 15px; font-weight: 900; line-height: 1.3; }
+  .c-sub { font-size: 11.5px; color: var(--ink-sub); margin-top: 4px; }
+
+  /* ===== 最強ランキング（どでか画像グリッド） ===== */
+  .rank-tier {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+  .rank-tier-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .tier-tag {
+    padding: 6px 18px;
+    border-radius: var(--r-pill);
+    font-weight: 900;
+    font-size: 16px;
+    color: #fff;
+  }
+  .t-ss { background: var(--red); }
+  .t-s  { background: #7b4dff; }
+  .t-a  { background: var(--blue); }
+  .t-b  { background: var(--green); }
+  .t-c  { background: #525866; }
+
+  .rank-grid-big {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 520px) { .rank-grid-big { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+  .rank-grid-mid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 520px) { .rank-grid-mid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+  .rank-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--surface-2);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 10px;
+    text-decoration: none;
+    color: #fff;
+  }
+  .rank-tile:hover { border-color: var(--yellow); }
+  .rank-tile img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #000;
+    margin-bottom: 8px;
+  }
+  .rank-tile span { font-size: 12px; font-weight: 900; line-height: 1.25; word-break: break-word; }
+  .rank-no {
+    position: absolute; top: 14px; left: 14px;
+    background: #121316; color: var(--yellow);
+    font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: var(--r-pill);
+  }
+
+  /* ===== フィルターバー ===== */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) { .filter-bar { grid-template-columns: 1fr; } }
+  .filter-bar input, .filter-bar select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: #fff;
+    font: 800 14px/1.2 inherit;
+    outline: none;
+  }
+  .filter-bar input:focus, .filter-bar select:focus { border-color: var(--yellow); }
+
+  /* ===== 詳細シート（キャラ・用語Wiki・チーム） ===== */
+  .sheet {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: clamp(18px, 3.5vw, 30px);
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .sheet-head {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .sheet-head h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 4.5vw, 34px);
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .sheet-head h1 small {
+    font-size: 16px;
+    color: var(--yellow);
+    margin-left: 10px;
+  }
+  .meta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .pill-link {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: var(--r-pill);
+    padding: 6px 15px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #fff;
+    text-decoration: none;
+  }
+  a.pill-link:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .photo-frame {
+    background: #0b0c0e;
+    border-radius: var(--r-lg);
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .photo-frame img { max-width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
+
+  .prose { font-size: 16px; font-weight: 700; line-height: 1.85; }
+  .prose p { margin: 12px 0; }
+  .prose a {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 900;
+  }
+
+  .inline-fig {
+    margin: 14px 0 24px;
+    background: var(--surface-2);
+    border-radius: var(--r-lg);
+    padding: 12px;
+    max-width: 440px;
+  }
+  .inline-fig img { width: 100%; max-height: 270px; object-fit: contain; border-radius: 10px; background: #0b0c0e; display: block; }
+  .inline-fig figcaption { text-align: center; font-size: 13px; font-weight: 900; margin-top: 8px; color: var(--yellow); }
+
+  /* ===== Wiki 関連用語タグ＆詳細 ===== */
+  .sub-block {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 2px solid var(--border);
+  }
+  .sub-block h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .wiki-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .wiki-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: var(--r-pill);
+    padding: 8px 18px;
+    text-decoration: none;
+    color: var(--yellow);
+    font-size: 13.5px;
+    font-weight: 900;
+  }
+  .wiki-chip:hover { border-color: var(--yellow); background: #2d313b; }
+
+  .wiki-card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .wiki-card {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wiki-card:hover { border-color: var(--yellow); }
+  .wiki-card strong { font-size: 16px; color: var(--yellow); }
+  .wiki-card p { margin: 0; font-size: 13px; color: var(--ink-sub); line-height: 1.55; }
+  .wiki-mini-faces { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .wiki-mini-faces img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #000; }
+
+  /* グループ別関係図（広々ゆとりレイアウト） */
+  .rel-group {
+    background: var(--surface-2);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .rel-group:last-child { margin-bottom: 0; }
+  .rel-group-label {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--ink-sub);
+    margin-bottom: 12px;
+  }
+  .team-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 10px 8px;
+    width: 158px;
+  }
+  @media (max-width: 520px) { .team-tile { width: 136px; } }
+  .team-tile:hover { border-color: var(--yellow); }
+  .team-tile img { width: 136px; height: 82px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; background: #000; }
+  @media (max-width: 520px) { .team-tile img { width: 116px; height: 70px; } }
+  .team-tile small { font-size: 10px; color: #7cc4ff; font-weight: 900; margin-bottom: 2px; }
+  .team-tile span { font-size: 11.5px; font-weight: 900; line-height: 1.2; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="btn-ui logo" href="#home">★ ドゥームズデイ図鑑</a>
+    <nav class="tabs" id="navTabs"></nav>
+  </div>
+</header>
+
+<button id="backBtn" class="fab-back" onclick="goBack()" aria-label="もどる" title="もどる" hidden>◀</button>
+
+<main id="app"></main>
+
+<script>
+const D = {"characters": [["ソー", "雷神マン。見た目人間だけど神。雷の力を扱うことができる頑丈な人だと思ってくれればいい。高潔だから選ばれし者の武器を扱える", "アベンジャーズ", "雷神ソー", "所属歴あり（現役・存命を意味しない）"], ["ロキ", "マルチバースの神。ソーの弟。いたずらや裏切りの神だったけど、紆余曲折あって今はマルチバースを束ねて管理している。", "TVA", "ロキ", "協力・関係者（現在は組織外）"], ["ドクター・ストレンジ", "マジシャン。つえーマジシャン。魔法を使って戦う。ドクタードゥームに攫われたかもしれない（ワンダも一緒にさらわれた説あり）", "アベンジャーズ", "スティーヴン・ストレンジ", "所属・共闘歴あり"], ["ドクター・ドゥーム", "ボス。別世界の天才科学者＆魔術師。リードの息子フランクリンを狙うヤバい奴", "", "ヴィクター・フォン・ドゥーム／悪魔博士", "登録した6組での所属未設定"], ["ミスター・ファンタスティック", "所謂宇宙忍者ゴームズ。からだのびーるまん。イマイチパッとしない能力だけど、頭がいいから応用を効かせて戦う", "ファンタスティック・フォー", "リード・リチャーズ／ゴームズ", "所属"], ["インビジブル・ウーマン", "所謂スーザン。超能力で透明化したりバリアはったり、物を動かせる。リードと夫婦。本気出せばこんなデケーやつを押し返せる", "ファンタスティック・フォー", "スー・ストーム／スーザン／スージー", "所属"], ["ヒューマン・トーチ", "所謂ファイアーボーイ。ファイアー", "ファンタスティック・フォー", "ジョニー・ストーム／ファイアーボーイ", "所属"], ["ザ・シング", "所謂ガンロック。映画でも有能", "ファンタスティック・フォー", "ベン・グリム／ガンロック", "所属"], ["キャプテン・アメリカ（サム）", "三代目キャプテンアメリカ。キャプテンの名を受け継いだ普通の人。1,2代目とは違い、身体強化がされてないから弱め。でもガジェットを駆使して戦う", "アベンジャーズ", "サム・ウィルソン", "所属歴あり（現役・存命を意味しない）"], ["ウィンター・ソルジャー", "ヒドラの強化血清で身体強化されてるから強い。生身よりは強いけど、神や超能力組と比べると控えめ。ニューアベンジャーズ", "ニューアベンジャーズ", "バッキー・バーンズ", "所属"], ["アントマン", "サイズ可変マン。サイズを大小させて戦う。デカくなったら流石に強い", "アベンジャーズ", "スコット・ラング", "所属歴あり（現役・存命を意味しない）"], ["シャン・チー", "腕輪マン。10個の腕輪を自由自在に操って戦う。アクションがかっこいい。", "アベンジャーズ", "", "所属・共闘歴あり"], ["ブラックパンサー（シュリ）", "ブラックなパンサー。引っ掻いたりして戦う。頭もいい", "アベンジャーズ", "シュリ", "所属・共闘歴あり"], ["ネイモア", "足首パタパタマン。足首に羽があって空を飛べる人。水中でも生きられる種族", "", "", "登録した6組での所属未設定"], ["ワスプ", "アントウーマン", "アベンジャーズ", "ホープ・ヴァン・ダイン", "所属・共闘歴あり"], ["レッド・ガーディアン", "エレーナパパ。血清で強くなった人。愉快豪快", "ニューアベンジャーズ", "アレクセイ・ショスタコフ", "所属"], ["エレーナ・ベロワ", "元殺し屋的なの。", "ニューアベンジャーズ", "", "所属"], ["U.S.エージェント", "パチモンキャプテンアメリカ。と言っても正当な二代目キャプテンアメリカ。人をぶち殺したらキャプテンの称号を剥奪された", "ニューアベンジャーズ", "ジョン・ウォーカー", "所属"], ["ゴースト", "分子をすり抜けて壁抜けや透過ができる元殺し屋。量子エネルギーの影響で体が不安定", "ニューアベンジャーズ", "エイヴァ・スター", "所属"], ["セントリー", "超人・神クラスの化け物パワー持ち。やさしいボブと邪悪なヴォイドの二重人格で、ヴォイドが出るとヤバい", "ニューアベンジャーズ", "ボブ・レイノルズ／ヴォイド", "所属"], ["プロフェッサーX", "強すぎテレパスハゲジジイ。テレパス能力があって他人の脳みそをいじくれる。数kmの範囲全員をぶち殺すこともできる。また「セレブロ」って機械があれば地球全土に能力を及ぼすことができる", "X-MEN", "チャールズ・エグゼビア", "作品・世界により所属が異なる"], ["マグニートー", "金属ジジイ。金属なら自由自在に操ることができるジジイ。かぶってるヘルメットでプロフェッサーXのテレパス能力を遮断する", "", "エリック・レーンシャー", "関連人物。正式所属は作品・世界ごとに要確認"], ["サイクロップス", "特に理由なく目からえげつないビームが放てる男。", "X-MEN", "スコット・サマーズ", "作品・世界により所属が異なる"], ["ミスティーク", "誰でも変身できる女。この青いのが通常形態", "", "レイヴン・ダークホルム", "関連人物。正式所属は作品・世界ごとに要確認"], ["ナイトクローラー", "テレポートできる人。そういう能力を持って生まれたやつ", "X-MEN", "カート・ワグナー", "作品・世界により所属が異なる"], ["ビースト", "獣みたいな人。", "X-MEN", "ハンク・マッコイ", "作品・世界により所属が異なる"], ["ガンビット", "爆裂トランプマン、トランプにエネルギーをチャージしてぶっ放す", "", "レミー・ルボー", "関連人物。正式所属は作品・世界ごとに要確認"], ["ウルヴァリン", "回復爪マン。まず手から骨の爪が生える。傷がすぐに治る。加えて骨にめっちゃ固い金属コーティングしてある。固い骨格を貫通できる力があればダメージを与えられる（治るけど）", "X-MEN", "ローガン", "作品・世界により所属が異なる"], ["デッドプール", "おしゃべりソルジャー。傷が回復し続ける人。第四の壁を超える能力があり、度々映画を見ている観客に話しかける。要するにメタい能力", "", "ウェイド・ウィルソン", "登録した6組での所属未設定"], ["ウォン", "二枚目マジシャン。ドクターストレンジの仲間。基本一緒、派手さがないストレンジ", "アベンジャーズ", "", "所属・共闘歴あり"], ["ホークアイ（クリント）", "弓使い。弓がすっごいうまい人", "アベンジャーズ", "クリント・バートン", "所属歴あり（現役・存命を意味しない）"], ["ハルク", "こっちがブルース、こっちがハルク、これがスマートハルク（中間）。二重人格で、基本人間だけど怒りをトリガーにして緑の奴が出てくる。緑の奴は怒りによって出てくる影響で信じられないくらいかちきれてて暴れまわる。そしてめちゃんこ強い。アイアンマンがこんくらい重装備にしてやっと戦える。真ん中のこれは人間のほうが頑張ってたときの形態。今はまた左右ばらばらになった", "アベンジャーズ", "ブルース・バナー／スマートハルク", "所属歴あり（現役・存命を意味しない）"], ["アイアンマン", "機械マン。機械のスーツを身にまとって戦う。死んだ", "アベンジャーズ", "トニー・スターク", "所属歴あり（現役・存命を意味しない）"], ["キャプテン・アメリカ（スティーブ）", "初代強いマン。強くなる血清（初代の弱めの奴）を使って強くなった古い人。高潔な心も強化されて素晴らしい人格になったらしい。そうは思わない", "アベンジャーズ", "スティーブ・ロジャース／初代キャプテン", "所属歴あり（現役・存命を意味しない）"], ["スパイダーマン", "スパイダーマン！！蜘蛛にかまれて強くなった人。わけわからんくらい強い。糸を出して戦う超人、危機察知能力もある。パワーがトップクラスで、機動力高くて、頭がよくて、能力にも恵まれている。こいつもこいつも、そしてこいつもスパイダーマン。東映版もちゃんとスパイダーマン。", "アベンジャーズ", "ピーター・パーカー", "所属歴あり（現役・存命を意味しない）"], ["キャプテン・マーベル", "宇宙のエネルギーを浴びて強くなった人。空も飛べて宇宙空間でも余裕なチート級", "アベンジャーズ", "キャロル・ダンヴァース", "所属歴あり（現役・存命を意味しない）"], ["スカーレット・ウィッチ", "悲しき獣。固有の魔法を使える。洗脳したり、ものを動かしたり、ものを生み出したりできる。プロフェッサーXだけでなく、別世界のキャプテン・カーターやリード、ブラックボルト、マリア・ランボーなど多くのヒーローを一方的にぶち殺せるくらい強い。家族を失いすぎて一時期闇落ちしたが、正気を取り戻した。", "アベンジャーズ", "ワンダ・マキシモフ", "所属歴あり（現役・存命を意味しない）"], ["ヴィジョン", "ヴィブラニウムの体とAI・マインドストーンの力を持つ人工生命体。一度死んだあと白ヴィジョンとして再構築された", "アベンジャーズ", "", "所属歴あり（現役・存命を意味しない）"], ["ウォーマシン", "アイアンマン亜種。アイアンマンと違って銃やミサイルなど生々しい兵器を積み込んだ個体。", "アベンジャーズ", "ジェームズ・ローディ・ローズ", "所属歴あり（現役・存命を意味しない）"], ["ファルコン（ホアキン）", "空飛びマン。ガジェットで空を飛ぶ人。まだケツが青い。", "アベンジャーズ", "ホアキン・トレス", "所属・共闘歴あり"], ["エムバク", "最新鋭原住民。めちゃ発展してるけど風貌だけが原住民の国の人", "", "", "登録した6組での所属未設定"], ["スタチュア", "アントマンガール。アントマンの娘", "アベンジャーズ", "キャシー・ラング", "所属・共闘歴あり"], ["ペギー・カーター", "初代キャプテンの恋人", "", "", "登録した6組での所属未設定"], ["ナモーラ", "水中民族", "", "", "登録した6組での所属未設定"], ["フランクリン・リチャーズ", "所謂ゴームズとスージーの息子。何かしらえげつないパワーを秘めてるらしい。悪魔博士に狙われている", "", "", "登録した6組での所属未設定"], ["スターロード", "実家帰省マン。宇宙を旅するアウトロー、でも実家に帰省中。身体能力はただの人間", "ガーディアンズ・オブ・ギャラクシー", "ピーター・クイル", "元メンバー"], ["ロケット", "おしゃべりアライグマ。実験によって生まれた頭のいいアライグマ", "ガーディアンズ・オブ・ギャラクシー", "", "所属"], ["グルート", "木。結構強い", "ガーディアンズ・オブ・ギャラクシー", "", "所属"], ["ドラックス", "馬鹿すぎマン。馬鹿だけどフィジカルが強い", "ガーディアンズ・オブ・ギャラクシー", "", "元メンバー"], ["マンティス", "触角ウーマン。頭に生えてる触角で感情を読み取ったり、相手の感情を操れる。ほぼ人間うそ発見器", "ガーディアンズ・オブ・ギャラクシー", "", "元メンバー"], ["ネビュラ", "青々ウーマン。拷問で体を機械にされたから結構強い", "ガーディアンズ・オブ・ギャラクシー", "", "元メンバー"], ["ガモーラ", "緑ウーマン。身体を強化されたからつよい", "ガーディアンズ・オブ・ギャラクシー", "", "過去の個体が所属。現在の個体とは区別"], ["アダム・ウォーロック", "ほぼファイアーボーイ", "ガーディアンズ・オブ・ギャラクシー", "", "所属"], ["アメリカ・チャベス", "平行世界ウーマン。星型のゲートを開いてマルチバース間を移動できる。自分の能力を完全にコントロールできるかは修行中", "", "", "登録した6組での所属未設定"], ["クレア", "ミステリアス女。ほとんど情報ない。つえー存在の親族", "", "", "登録した6組での所属未設定"], ["デアデビル", "盲目マン。目が見えないけど感覚が鋭いから頑張って自警団してる。街の平和を守るご当地ヒーロー", "", "マット・マードック", "登録した6組での所属未設定"], ["パニッシャー", "危険人物マン。街の平和を守るご当地ヒーロー。銃をぶっ放して人を殺す", "", "フランク・キャッスル", "登録した6組での所属未設定"], ["ミズ・マーベル", "光こねくり回しウーマン。光を固めて戦う", "アベンジャーズ", "カマラ・カーン", "所属・共闘歴あり"], ["ホークアイ（ケイト）", "弱めのホークアイ", "アベンジャーズ", "ケイト・ビショップ", "所属・共闘歴あり"], ["モニカ・ランボー", "光操りウーマン", "アベンジャーズ", "", "所属・共闘歴あり"], ["メビウス", "時間管理マン。", "TVA", "メビウス", "元職員"], ["ラブ", "つよガキ。なんか神の子供、ソーの養子。つおい", "", "", "登録した6組での所属未設定"], ["ペッパー・ポッツ", "アイアンマンの妻", "", "レスキュー", "登録した6組での所属未設定"], ["カーン", "マルチバースの侵略者。基本的に全平行世界でこいつは悪いやつだからやばい。役者がやらかしたからどういう扱いになるのかはわからん。", "TVA", "征服者カーン／在り続ける者", "関連人物（TVA・マルチバースの元凶）"]], "teams": [["アベンジャーズ", "地球や宇宙の危機に立ち向かう代表的なヒーローたちの集まりです。さまざまな能力を持つメンバーが協力して戦います。"], ["ニューアベンジャーズ", "それぞれの事情や過去を抱えたメンバーが集まって結束するチームです。連携力で困難に立ち向かいます。"], ["ファンタスティック・フォー", "宇宙の力を得た4人家族を中心とした別世界のヒーローチームです。科学力とチームワークで未知の脅威に挑みます。"], ["X-MEN", "生まれ持った特別な能力（ミュータントの力）を持つヒーローたちのチームです。別世界から関わる重要な存在です。"], ["ガーディアンズ・オブ・ギャラクシー", "宇宙を舞台に活躍する個性豊かなアウトローたちの仲間です。ユーモアと強い絆が特徴です。"], ["TVA", "時間軸やマルチバースの流れを管理・監視する組織です。世界線の秩序に関わる重要な存在です。"]], "edges": [[0, 1, "弟"], [0, 61, "養子"], [1, 0, "兄"], [1, 60, "TVAで関わる人物"], [2, 3, "攫われたかもしれない相手（ユーザーの推測）"], [2, 29, "仲間"], [2, 53, "弟子"], [2, 54, "協力者"], [3, 2, "攫ったかもしれない相手（ユーザーの推測）"], [3, 44, "狙っている相手"], [4, 5, "妻"], [4, 7, "仲間"], [4, 44, "息子"], [5, 4, "夫"], [5, 6, "弟"], [5, 44, "息子"], [6, 5, "姉"], [6, 52, "能力の比較対象として言及"], [7, 4, "仲間"], [8, 33, "初代キャプテン／盾の継承元"], [8, 39, "ファルコンの後継"], [9, 33, "同僚"], [10, 14, "相棒"], [10, 41, "娘"], [12, 13, "対立した相手"], [12, 40, "ワカンダの仲間"], [13, 12, "対立した相手"], [13, 43, "側近"], [14, 10, "相棒"], [15, 16, "娘として育てた相手"], [16, 15, "父親役"], [17, 33, "初代キャプテン"], [20, 21, "テレパスをヘルメットで防ぐ人物"], [20, 36, "別世界の自分を倒した人物"], [21, 20, "ヘルメットで防ぐテレパスの持ち主"], [27, 28, "共闘相手"], [28, 27, "共闘相手"], [29, 2, "仲間"], [30, 58, "弟子／後継"], [31, 32, "ハルクバスターで戦った相手"], [32, 31, "ハルクバスターで戦った相手"], [32, 34, "支援者としての関わり"], [32, 38, "仲間／スーツの技術的つながり"], [32, 62, "妻"], [33, 8, "キャプテンの継承先"], [33, 9, "同僚"], [33, 17, "二代目キャプテン"], [33, 42, "恋人"], [34, 32, "支援者"], [35, 57, "憧れられている相手"], [35, 59, "共闘相手"], [36, 20, "倒した相手（別世界の個体）"], [36, 37, "恋人"], [37, 36, "恋人"], [38, 32, "仲間／スーツの技術的つながり"], [39, 8, "ファルコンの先代"], [40, 12, "ワカンダの仲間"], [41, 10, "父"], [42, 33, "恋人"], [43, 13, "指導者"], [44, 3, "狙っている相手の逆：自分を狙う人物"], [44, 4, "父"], [44, 5, "母"], [45, 51, "恋人だったガモーラとの関係。現在の個体とは区別"], [50, 51, "姉妹として育てられた"], [51, 45, "別個体との過去を持つ相手"], [51, 50, "姉妹として育てられた"], [52, 6, "ファイアーボーイに例えた相手"], [53, 2, "師匠"], [54, 2, "協力者"], [55, 56, "同じ街で活動"], [56, 55, "同じ街で活動"], [57, 35, "憧れの人物"], [57, 59, "共闘相手"], [58, 30, "師匠"], [59, 35, "共闘相手"], [59, 57, "共闘相手"], [60, 1, "TVAで関わる人物"], [61, 0, "養父"], [62, 32, "夫"], [63, 1, "マルチバース管理を引き継いだ相手"], [63, 60, "TVAでの監視対象"], [63, 10, "量子世界で戦った相手"], [63, 3, "本来の大ボス枠から交代？"], [1, 63, "前任のマルチバース管理者"], [10, 63, "量子世界で戦った宿敵"], [3, 63, "大ボスの座を奪った？"], [4, 6, "義弟／仲間"], [6, 7, "仲間"], [7, 5, "仲間"], [7, 6, "仲間"], [9, 15, "ニューアベンジャーズ仲間"], [9, 16, "ニューアベンジャーズ仲間"], [9, 17, "ニューアベンジャーズ仲間"], [9, 18, "ニューアベンジャーズ仲間"], [9, 19, "ニューアベンジャーズ仲間"], [15, 9, "ニューアベンジャーズ仲間"], [15, 17, "ニューアベンジャーズ仲間"], [15, 19, "ニューアベンジャーズ仲間"], [16, 9, "ニューアベンジャーズ仲間"], [16, 17, "ニューアベンジャーズ仲間"], [16, 18, "ニューアベンジャーズ仲間"], [16, 19, "ニューアベンジャーズ仲間"], [17, 9, "ニューアベンジャーズ仲間"], [17, 16, "ニューアベンジャーズ仲間"], [17, 19, "ニューアベンジャーズ仲間"], [18, 9, "ニューアベンジャーズ仲間"], [18, 16, "ニューアベンジャーズ仲間"], [18, 19, "ニューアベンジャーズ仲間"], [19, 9, "ニューアベンジャーズ仲間"], [19, 16, "ニューアベンジャーズ仲間"], [20, 22, "X-MENメンバー"], [20, 24, "X-MENメンバー"], [20, 25, "X-MENメンバー"], [20, 27, "X-MENメンバー"], [22, 20, "師匠／リーダー"], [22, 27, "X-MEN仲間"], [24, 20, "師匠／リーダー"], [25, 20, "師匠／リーダー"], [27, 20, "師匠／リーダー"], [27, 22, "X-MEN仲間"], [45, 46, "ガーディアンズ相棒"], [45, 47, "ガーディアンズ仲間"], [45, 48, "ガーディアンズ仲間"], [45, 49, "異母妹／仲間"], [45, 50, "ガーディアンズ仲間"], [46, 45, "ガーディアンズ相棒"], [46, 47, "相棒"], [46, 52, "新メンバー仲間"], [47, 46, "相棒"], [47, 45, "ガーディアンズ仲間"], [48, 45, "ガーディアンズ仲間"], [48, 49, "コンビ／仲間"], [49, 45, "異母兄／仲間"], [49, 48, "コンビ／仲間"], [50, 45, "ガーディアンズ仲間"], [52, 46, "現在のリーダー"], [2, 36, "一緒にさらわれた説あり"], [36, 2, "一緒にさらわれた説あり"]], "images": [[0, "ソー", "公式写真"], [1, "ロキ", "公式写真。本文のソーをリンク"], [5, "スーとギャラクタス", "スーの写真と「こんなデケーやつ」に対応するギャラクタスの比較画像"], [19, "ボブ／ヴォイド", "両方を並べ、「やさしいボブ」「邪悪なヴォイド」と対応させる"], [23, "ミスティーク", "青い通常形態"], [31, "ブルース／スマートハルク／ハルク", "ブルースを左、スマートハルクを中央、ハルクを右。本文の「こっち」「真ん中」と対応"], [31, "ハルクバスター", "「こんくらい重装備」に対応するアイアンマンのハルクバスター画像"], [34, "スパイダーマン各版", "トビー版・アンドリュー版・トム版と東映版。本文の「こいつも」に各写真を対応"]], "ranks": [4, 4, 4, 4, 2, 4, 3, 3, 2, 2, 3, 2, 2, 3, 2, 2, 1, 2, 2, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 3, 1, 3, 3, 2, 3, 4, 4, 3, 2, 2, 1, 2, 1, 2, 4, 2, 2, 2, 2, 2, 2, 2, 3, 2, 3, 1, 1, 2, 1, 3, 1, 2, 2, 4], "pics": ["https://images.thedirect.com/media/photos/thous.jpg", "https://m.economictimes.com/thumb/msid-83328202%2Cwidth-1200%2Cheight-1200%2Cresizemode-4%2Cimgsize-501342/while-the-mcu-movies-have-touched-upon-lokis-mischievous-side-the-series-loki-marvel-studioss-third-series-at-disney-plus-aims-to-give-an-insight-into-what-hides-beneath-the-wickedness-of-the-fan-favourite-villain-.jpg", "https://i.guim.co.uk/img/media/3f1aa91364e7d1faab1809a8c908d1864c077cdf/0_828_3624_2173/master/3624.jpg?auto=format&fit=crop&height=1200&quality=85&s=6a3ccce5908bb90593bc9814573cacea&width=1200", "https://www.soyuz.ru/public/uploads/files/6/7647088/20250728131601422afb6cba.jpg", "https://hips.hearstapps.com/hmg-prod/images/the-fantastic-four-first-steps-official-trailer-5n76-1280-1-68829659e23f1.png?crop=0.7500360594259339xw%3A1xh%3Bcenter%2Ctop&resize=1200%3A%2A", "https://s.yimg.com/lo/mysterio/api/8f319cebe539b721fae7de5b8b92a71410faab4b9f95b6e580178ee0e0c128c8/lightyear_networkapi/resizefill_w1024_h576%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fsuperherohype_979%2F366d84fc1ad36fe86a08844045df44c5", "https://images.thedirect.com/media/photos/8josephquinn_S27C3Za.png", "https://hips.hearstapps.com/hmg-prod/images/screenshot-2026-01-13-at-12-56-40-pm-6966875fc74b0.png?crop=0.418xw%3A1.00xh%3B0.192xw%2C0&resize=1200%3A%2A", "https://media.indulgexpress.com/indulgexpress%2F2025-01-31%2Fomwjn613%2FUntitled-design.jpg?auto=format%2Ccompress&fit=crop&h=900&rect=133%2C0%2C1067%2C800&w=1200", "https://imgix.bustle.com/inverse/22/4d/5e/0e/3453/4232/b008/e51aa65abf10/bucky-barnes-might-not-be-in-black-panther-but-his-relationship-to-the-people-of-wakanda-is-more.jpeg?crop=faces&fit=crop&fm=jpg&h=1200&w=1200", "https://static.independent.co.uk/s3fs-public/thumbnails/image/2015/07/09/13/ant-man.jpg?fit=crop&height=1200&width=1200", "https://cdn.marvel.com/content/1x/242shc_ons_crd_01.jpg", "https://www.vistazo.com/binrepository/601x751/0c0/600d600/none/12727/EUSB/316120019-214601317587462-621288905268_757908_20221227173616.jpg", "https://lumiere-a.akamaihd.net/v1/images/bc570e0588b2544756c3303482c55733_2730x4096_d153eb5d.jpeg?region=0%2C1117%2C2730%2C2730", "https://hips.hearstapps.com/hmg-prod/images/evangeline-lilly-ant-man-y-la-avispa-quantumania-1676728349.jpg?crop=0.564xw%3A1.00xh%3B0.00326xw%2C0&resize=1200%3A%2A", "https://lumiere-a.akamaihd.net/v1/images/th_blackwidow_12524_12483_12489_12539_12460_12540_12487_350eb860.jpeg?region=0%2C0%2C1000%2C1000", "https://pbs.twimg.com/media/HKOROSeWcAA81Et.jpg", "https://lumiere-a.akamaihd.net/v1/images/eb_thunderbolts_johnwalker_01_sp_7952c0ea.jpeg?region=0%2C0%2C1024%2C768", "https://lumiere-a.akamaihd.net/v1/images/eb_antman-wasp_12468_12540_12473_12488_65295_12456_1245_3b39ff2a.jpeg?region=0%2C0%2C1024%2C769", "https://cdn.mos.cms.futurecdn.net/WQyGhXBydwkt9LzUjSegtJ.jpg", "https://mxp-media.ilnmedia.com/media/content/2022/Mar/Star-Patrick-Stewart-Finally-Confirms-Professor-Xs-MCU-Debut-In-Doctor-Strange-2-1200x900_621df133e4040.jpeg", "https://vignette1.wikia.nocookie.net/p__/images/0/04/Magneto_%28Erik_Lenscherr%29_in_DOFP.png/revision/latest?cb=20160112152423&path-prefix=protagonist", "https://i.ebayimg.com/images/g/okcAAOSwMjpcFHI0/s-l1200.jpg", "https://static.kinoafisha.info/upload/articles/871309151931.jpg", "https://media.indozone.id/crop/0x0%3A0x0/images/2026/09/29/1790654471_6abb38075b730_alancummingdoomsday.jpg", "https://hips.hearstapps.com/digitalspyuk.cdnds.net/14/26/movies-x-men-beast.jpeg?resize=980%3A%2A", "https://hips.hearstapps.com/hmg-prod/images/screenshot-2024-08-09-at-1-44-58-pm-66b655abe653c.png?crop=0.697xw%3A1.00xh%3B0.152xw%2C0&resize=1200%3A%2A", "https://cdn.wallpapersafari.com/10/77/7YA5UM.jpg", "https://www.looper.com/img/gallery/deadpool-ryan-reynolds-credits-hate-mail-angry-tweets-for-making-the-movie-happen/l-intro-1684244964.jpg", "https://i.pinimg.com/736x/0a/ff/0b/0aff0b2dcd3b79e104b4e6a03d6ce5ef.jpg", "https://i.pinimg.com/originals/85/3b/05/853b059830db116a63192007d6ade52e.jpg", "https://cdn.wowscreen.com.tw/uploadfile/202004/goods_022812_306820.jpg", "https://www.landmarkcinemas.com/media/419298/a1b2552c-4737-4ed8-8ce8-18773c9ca06a.jpg", "https://i.pinimg.com/564x/14/2e/1f/142e1f9eb0e05a2ca720d1d6e70a7a4d.jpg", "https://images7.alphacoders.com/102/1024566.jpg", "https://best-wallpaper.net/wallpaper/2560x1920/1812/Brie-Larson-Captain-Marvel-2019_2560x1920.jpg", "https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A1806%2Ccw%3A4644%2Cch%3A4644%2Cq%3A80%2Cw%3A2560/skVmK4vVXqu8RLqs3cLuRd.jpg", "https://imgix.ranker.com/user_node_img/50095/1001884261/original/you-could-never-hurt-me-photo-u1", "https://lumiere-a.akamaihd.net/v1/images/eb_avengers-iw_12454_12457_12540_12510_12471_12531_sp_ecf4258a.jpeg", "https://image.idntimes.com/post/20250111/magen-43da29a867d49c1f351ac6b665d26419-9824737f22b96357f0e36342d749142b.jpg", "https://p2.trrsf.com/image/fget/cf/774/0/images.terra.com/2022/11/04/117227148-mbaku-winston-duke-black-panther.jpg", "https://i.pinimg.com/736x/b1/29/06/b129066360c3dde54ec2f32ba337ce9f.jpg", "https://vignette3.wikia.nocookie.net/disney/images/1/15/AgentCarter-TFA.jpg/revision/latest/scale-to-width-down/2000?cb=20131119020200", "https://lumiere-a.akamaihd.net/v1/images/eb_blackpanther-wf_namora_th_bc4fa31c.jpeg?region=0%2C0%2C800%2C800", "https://pbs.twimg.com/media/G2W1Qj6WgAAUj-M.jpg", "https://a2.tvspielfilm.de/imedia/5668/13255668%2CkLstlKDCT5ZvDR5gYEs4Oe2ZE3Bqbs5lcfbmY7ZxgBDoVBf5BuKMVt6Dr3tJ_OHIh_YkhzA7SN0fKvHY9Gdxjg%3D%3D.jpg", "https://lumiere-a.akamaihd.net/v1/images/th_gog_12525_12465_12483_12488_87680418.jpeg?region=0%2C0%2C1000%2C1000", "https://img.europapress.es/fotoweb/fotonoticia_20140802124000-634539_800.jpg", "https://hips.hearstapps.com/digitalspyuk.cdnds.net/16/03/1453636079-drax-the-destroyer-guardians-of-the-galaxy.jpg?crop=0.625xw%3A1.00xh%3B0.207xw%2C0&resize=980%3A%2A", "https://ogimg.infoglobo.com.br/in/21224844-4f1-adb/FT1086A/421/mantis.png", "https://hips.hearstapps.com/digitalspyuk.cdnds.net/14/29/movies-guardians-of-the-galaxy-nebula-karen-gillan.jpg?crop=0.667xw%3A1.00xh%3B0.233xw%2C0&resize=980%3A%2A", "https://ogimg.infoglobo.com.br/in/21224719-ccd-529/FT460B/gamora.png", "https://imgix.bustle.com/uploads/image/2023/5/3/49fd43ca-ed5e-462f-a340-0f0084a978f4-videoscreenshot-epktvguardiansofthegalaxyvol3trailers-137.jpg?crop=focalpoint&fit=crop&fm=jpg&fp-x=0.4627&fp-y=0.4793&h=1200&w=1200", "https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A420%2Ccw%3A1080%2Cch%3A1080%2Cq%3A80%2Cw%3A1080/FktMeKUvXugmsmLtTEPPfa.jpg", "https://images.thedirect.com/media/photos/6clea_QphSQo8.png", "https://images.squarespace-cdn.com/content/v1/51b3dc8ee4b051b96ceb10de/1737737532677-ZQD5V5G4TF9ZHUX1K9SH/Screenshot%2B2025-01-24%2Bat%2B8.43.36%E2%80%AFAM.jpg", "https://media.kg-portal.ru/tv/p/punisher/production/punisher_5.jpg", "https://p2.trrsf.com/image/fget/cf/774/0/images.terra.com/2023/02/15/808165946-msmarvel-1.jpg", "https://images.everyeye.it/img-notizie/marvel-contratto-hailee-steinfeld-film-serie-tv-apparirA-v3-695621.jpg", "https://lumiere-a.akamaihd.net/v1/images/eb_marvels_monica-rambeau_fix_sp_b929aa1f.jpeg?region=0%2C0%2C1024%2C768", "https://cdn.marvel.com/content/1x/1078mob_ons_crd_01.jpg", "https://i.pinimg.com/originals/c7/39/74/c739741d4f08b97bb507369248152646.jpg", "https://images8.alphacoders.com/400/400854.jpg", "https://images.thedirect.com/media/photos/kang-ant-man-quantumania.jpg", "https://www.hindustantimes.com/ht-img/img/2025/07/09/original/Galactus_1752061514534_1752061525372.webp", "https://images2.minutemediacdn.com/image/upload/c_fill%2Cw_1200%2Car_1%3A1%2Cf_auto%2Cq_auto%2Cg_auto/images/ImageExchange/mmsport/308/01jt1pvg00av5dp6m3f7.jpg", "https://lumiere-a.akamaihd.net/v1/images/th_avengers_12502_12523_12540_12473_12539_12496_12490_1_1671072a.jpeg?region=0%2C0%2C800%2C800", "https://hips.hearstapps.com/hmg-prod/images/avengers-endgame-hulk-1557753610.jpg?crop=0.531xw%3A1.00xh%3B0.374xw%2C0&resize=1200%3A%2A", "https://hips.hearstapps.com/digitalspyuk.cdnds.net/14/43/avengers-age-of-ultron-teaser-trailer-07.jpg?crop=0.5618055555555556xw%3A1xh%3Bcenter%2Ctop&resize=1200%3A%2A", "https://amiel.club/uploads/posts/2022-03/1647689488_55-amiel-club-p-piter-parker-kartinki-59.jpg", "https://www.aceshowbiz.com/images/still/amazing-spider-man03.jpg", "https://m.media-amazon.com/images/M/MV5BODk0NzFjZmItOGM4ZC00YWY5LTlhOWYtMDk1YTFiMTNjOWRlXkEyXkFqcGc%40._V1_.jpg"], "actors": ["Chris Hemsworth", "Tom Hiddleston", "Benedict Cumberbatch", "Robert Downey Jr.", "Pedro Pascal", "Vanessa Kirby", "Joseph Quinn", "Ebon Moss-Bachrach", "Anthony Mackie", "Sebastian Stan", "Paul Rudd", "Simu Liu", "Letitia Wright", "Tenoch Huerta", "Evangeline Lilly", "David Harbour", "Florence Pugh", "Wyatt Russell", "Hannah John-Kamen", "Lewis Pullman", "Patrick Stewart", "Ian McKellen", "James Marsden", "Rebecca Romijn", "Alan Cumming", "Kelsey Grammer", "Channing Tatum", "Hugh Jackman", "Ryan Reynolds", "Benedict Wong", "Jeremy Renner", "Mark Ruffalo", "Robert Downey Jr.", "Chris Evans", "Tom Holland", "Brie Larson", "Elizabeth Olsen", "Paul Bettany", "Don Cheadle", "Danny Ramirez", "Winston Duke", "Kathryn Newton", "Hayley Atwell", "Mabel Cadena", "", "Chris Pratt", "Bradley Cooper", "Vin Diesel", "Dave Bautista", "Pom Klementieff", "Karen Gillan", "Zoe Saldaña", "Will Poulter", "Xochitl Gomez", "Charlize Theron", "Charlie Cox", "Jon Bernthal", "Iman Vellani", "Hailee Steinfeld", "Teyonah Parris", "Owen Wilson", "India Rose Hemsworth", "Gwyneth Paltrow", "Jonathan Majors"]};
+
+const C = D.characters;
+const T = D.teams;
+const R = ['一般人よりちょっと強い', '化け物も倒せる', 'ハルクと同じくらい', 'ハルク以上'];
+const R_TAG = ['Lv.1', 'Lv.2', 'Lv.3', 'Lv.4'];
+
+const WIKI = [{"id": "w_vib", "word": "ヴィブラニウム", "desc": "ワカンダで産出される地球上で最も希少かつ強靭な超金属。衝撃を吸収・蓄積・放出する性質を持ち、キャプテン・アメリカの盾やブラックパンサーのスーツ、ヴィジョンのボディなどに使われる。", "chars": [12, 8, 33, 17, 37, 9, 40], "rel": ["w10", "w12", "w14", "w9", "w_ada", "w_mag", "w_avengers_team"]}, {"id": "w_ada", "word": "アダマンチウム", "desc": "ウルヴァリンの骨格と爪にコーティングされた超硬度の金属。一度固まるとあらゆる衝撃や刃を弾き返すほど頑丈。マグニートーの磁力操作とは相性が悪い。", "chars": [27, 21, 28, 20], "rel": ["w19", "w18", "w21", "w_vib", "w_mag", "w_heal", "w_xmen_team"]}, {"id": "w0", "word": "アスガルド", "desc": "ソーやロキの故郷である神々の国。ラグナロクで一度滅び、今は地球のノルウェーに「ニュー・アスガルド」として再建されている。", "chars": [0, 1, 61], "rel": ["w1", "w2", "w3"]}, {"id": "w1", "word": "ムジョルニア／ストームブレイカー", "desc": "ソーが振るう最強のハンマーと斧。ムジョルニアは高潔な心の持ち主しか持ち上げられない。", "chars": [0, 33, 37, 61], "rel": ["w0", "w15"]}, {"id": "w2", "word": "TVA（時間変異取締局）", "desc": "マルチバースの時間軸を監視・剪定する組織。ロキが神となってからは全時間軸を守る組織に生まれ変わった。", "chars": [1, 60, 63, 28], "rel": ["w3", "w4", "w28", "w0", "w15", "w21", "w_tva_prune", "w_secret_wars"]}, {"id": "w3", "word": "マルチバース（平行世界）", "desc": "無数に存在する別々の宇宙・世界線。アベンジャーズの世界、F4の世界、X-MENの世界はもともと別のユニバース。", "chars": [1, 2, 3, 4, 20, 53, 63], "rel": ["w2", "w4", "w5", "w0", "w17", "w25", "w26", "w28", "w29", "w_darkhold", "w_sling", "w_tva_prune", "w_gotg_team", "w_secret_wars", "w_spider_verse"]}, {"id": "w4", "word": "インカージョン", "desc": "異なる平行世界同士が衝突して両方とも消滅してしまう最悪の現象。『ドゥームズデイ』で世界が危機に陥る最大の原因。", "chars": [2, 3, 4, 20, 54, 63], "rel": ["w3", "w5", "w6", "w2", "w17", "w_darkhold", "w_sling", "w_f4_team", "w_secret_wars", "w_spider_verse"]}, {"id": "w5", "word": "ラトベリア", "desc": "ドクター・ドゥームが独裁者として統治する別世界の小国。科学と魔術が融合した超国家。", "chars": [3, 4, 5, 44], "rel": ["w3", "w4", "w7", "w_inv", "w_f4_team", "w_secret_wars"]}, {"id": "w6", "word": "バクスター・ビルディング", "desc": "ファンタスティック・フォーの本拠地であり研究施設。宇宙船や次元移動装置もここで開発されている。", "chars": [4, 5, 6, 7, 44], "rel": ["w7", "w8", "w4", "w_inv", "w_f4_team"]}, {"id": "w7", "word": "コズミック・レイ（宇宙線）", "desc": "リード、スーザン、ジョニー、ベンの4人が宇宙探査中に浴びて超能力を得るきっかけとなった未知の放射線。", "chars": [4, 5, 6, 7], "rel": ["w6", "w8", "w5", "w_inv", "w_f4_team"]}, {"id": "w8", "word": "ギャラクタス", "desc": "惑星を丸ごと喰らう宇宙規模の超巨大存在。インビジブル・ウーマンが本気を出して押し返した相手。", "chars": [5, 4, 6, 7, 44], "rel": ["w6", "w7", "w_inv", "w_f4_team"]}, {"id": "w9", "word": "超人血清", "desc": "人間を身体能力の限界まで強化する薬。スティーブやバッキー、レッド・ガーディアン、U.S.エージェントなどが投与されている（サムは未投与）。", "chars": [33, 9, 8, 15, 17], "rel": ["w10", "w11", "w13", "w31", "w_vib", "w_thunderbolts", "w_avengers_team", "w_sentinel_void"]}, {"id": "w10", "word": "ヴィブラニウムの盾", "desc": "初代キャプテン・アメリカからサムへ受け継がれた最強金属製の盾。現在はサムが背中の翼と組み合わせて使う。", "chars": [8, 33, 17, 12, 39], "rel": ["w9", "w12", "w31", "w_vib", "w_thunderbolts", "w_avengers_team"]}, {"id": "w11", "word": "レッドルーム", "desc": "エレーナやブラック・ウィドウを暗殺者として育て上げた旧ソ連の極秘養成機関。", "chars": [16, 15, 18], "rel": ["w9", "w13", "w30", "w_thunderbolts", "w_sentinel_void"]}, {"id": "w12", "word": "ワカンダ", "desc": "超金属ヴィブラニウムを独占するアフリカの超ハイテク国家。ブラックパンサー（シュリ）やエムバクの故郷。", "chars": [12, 40, 9, 13], "rel": ["w10", "w14", "w_vib"]}, {"id": "w13", "word": "ヴォイド（虚無）", "desc": "セントリー（ボブ）の内に封印されている邪悪な別人格。解放されると街一つを闇に飲み込むチート級の危険存在。", "chars": [19, 9, 16, 17, 18], "rel": ["w9", "w11", "w_thunderbolts"]}, {"id": "w14", "word": "タロカン", "desc": "ネイモアが王として治める海底王国。ワカンダと一度激突した。", "chars": [13, 43, 12], "rel": ["w12", "w_vib"]}, {"id": "w15", "word": "ピム粒子／量子世界", "desc": "物質のサイズを自由に拡大・縮小できる粒子と、ミクロの極限にある別次元空間。アントマンやワスプ、ゴーストの力の源。", "chars": [10, 14, 41, 18, 63], "rel": ["w2", "w28", "w1"]}, {"id": "w16", "word": "テン・リングス", "desc": "シャン・チーが父から受け継いだ10個の神秘の腕輪。衝撃波やエネルギー弾を放ち、不老不死の力も持つ。", "chars": [11, 29, 31, 35], "rel": ["w17"]}, {"id": "w17", "word": "カマー・タージ", "desc": "ドクター・ストレンジやウォンが所属する魔術師たちの総本山。世界中の聖域（サンクタム）を守っている。", "chars": [2, 29, 53, 54], "rel": ["w3", "w4", "w16", "w25", "w_darkhold", "w_sling"]}, {"id": "w18", "word": "セレブロ", "desc": "プロフェッサーXのテレパス能力を増幅し、地球全土のミュータントや人間の脳にアクセスできる巨大装置。", "chars": [20, 21, 22, 25], "rel": ["w19", "w20", "w_ada", "w_mag", "w_opt", "w_xmen_team"]}, {"id": "w19", "word": "ミュータント（X遺伝子）", "desc": "生まれつき特殊な能力遺伝子を持って生まれた人類の総称。プロフェッサーXやマグニートー、サイクロップスなどX-MENの面々。", "chars": [20, 21, 22, 23, 24, 25, 26, 27, 28], "rel": ["w18", "w20", "w21", "w28", "w_ada", "w_mag", "w_opt", "w_heal", "w_xmen_team"]}, {"id": "w21", "word": "第四の壁", "desc": "フィクションと現実の境界線。デッドプールは自分が映画の登場人物だと自覚しており、観客に話しかけてくる。", "chars": [28, 27, 26], "rel": ["w19", "w2", "w_ada", "w_heal"]}, {"id": "w22", "word": "スターク・インダストリーズ", "desc": "アイアンマン（トニー・スターク）が遺した巨大軍需・ハイテク企業。スパイダーマンやウォーマシンの装備もここの技術。", "chars": [32, 34, 38, 62], "rel": ["w23", "w24", "w27", "w_avengers_team", "w_spider_verse"]}, {"id": "w23", "word": "ハルクバスター", "desc": "暴走したハルクを止めるためにアイアンマンが開発した超重装備アーマー。", "chars": [31, 32], "rel": ["w22"]}, {"id": "w24", "word": "インフィニティ・ストーン", "desc": "宇宙誕生時に生まれた6つの秘石。全部集めると指パッチン一つで全宇宙の生命を消したり戻したりできる。", "chars": [35, 32, 36, 37, 2], "rel": ["w22", "w25", "w26", "w29", "w_avengers_team", "w_gotg_team"]}, {"id": "w25", "word": "カオス・マジック", "desc": "スカーレット・ウィッチ（ワンダ）が操る現実改変魔法。別世界のプロフェッサーXやリードらを一方的に瞬殺するほどの威力を持つ。", "chars": [36, 37, 2, 20, 4], "rel": ["w3", "w17", "w24", "w_darkhold", "w_secret_wars"]}, {"id": "w26", "word": "ノーウェア", "desc": "巨大な宇宙人の頭蓋骨を改造した宇宙の拠点。現在のガーディアンズ・オブ・ギャラクシーの本拠地。", "chars": [45, 46, 47, 48, 49, 50, 51, 52], "rel": ["w3", "w24", "w_gotg_team"]}, {"id": "w27", "word": "ヘルズ・キッチン", "desc": "ニューヨークにある治安の悪い地区。デアデビルやパニッシャーが夜の街を守っている。", "chars": [55, 56, 34], "rel": ["w22", "w_spider_verse"]}, {"id": "w28", "word": "虚無（ヴォイド空間）", "desc": "TVAによって剪定された時間軸のゴミが送り込まれる世界の終着点。デッドプールやウルヴァリン、ガンビットらが飛ばされた。", "chars": [28, 27, 26, 1, 60, 63], "rel": ["w2", "w3", "w19", "w15", "w_heal", "w_tva_prune"]}, {"id": "w29", "word": "バングル（腕輪）", "desc": "ミズ・マーベル（カマラ）が祖母から受け継いだ光のエネルギーを操る古代の腕輪。モニカ・ランボーやキャプテン・マーベルの力と共鳴する。", "chars": [57, 35, 59], "rel": ["w24", "w3"]}, {"id": "w30", "word": "弓矢（トリックアロー）", "desc": "ホークアイ（クリント）と弟子のケイトが使う特殊矢。爆破・電撃・音波など多彩なギミックで超人たちと渡り合う。", "chars": [30, 58, 16], "rel": ["w11"]}, {"id": "w31", "word": "SSR（戦略科学予備軍）", "desc": "第二次大戦中に初代キャプテン・アメリカやペギー・カーターが所属していた組織。後のS.H.I.E.L.D.の前身。", "chars": [42, 33, 9], "rel": ["w9", "w10"]}, {"id": "w_inv", "word": "インヴィジブル（透明化・フォースフィールド）", "desc": "スーザン（インビジブル・ウーマン）の能力。自分の姿や物を消すだけでなく、強力なバリアを張って攻撃を防いだり衝撃波を飛ばしたりできる。", "chars": [5, 4, 6, 7, 44], "rel": ["w6", "w7", "w8", "w5"]}, {"id": "w_mag", "word": "磁力操作・マグネトヘルメット", "desc": "マグニートーの能力と、テレパスを防ぐ特殊な兜。金属を自在に操れるため、金属製の武器やアーマーを相手にする時は圧倒的有利になる。", "chars": [21, 20, 23, 27], "rel": ["w18", "w19", "w_ada", "w_vib", "w_xmen_team"]}, {"id": "w_opt", "word": "オプティック・ブラスト", "desc": "サイクロップスの目から放たれる強力なエネルギー光線。普段は特殊なルビー石英のバイザーで制御している。", "chars": [22, 20, 24, 25, 27], "rel": ["w19", "w18", "w_xmen_team"]}, {"id": "w_heal", "word": "ヒーリング・ファクター（超回復）", "desc": "ウルヴァリンやデッドプールなどが持つ驚異の自己再生能力。銃弾や切り傷どころか致命傷に近いダメージすら再生する。", "chars": [27, 28, 26], "rel": ["w_ada", "w19", "w21", "w28"]}, {"id": "w_darkhold", "word": "ダークホールド（闇の魔導書）", "desc": "禁断の魔術やマルチバースの知識が記された危険な書物。魔術の力や精神を蝕む呪いがあり、ワンダやストレンジの物語にも深く関わる。", "chars": [36, 2, 29, 53, 54], "rel": ["w17", "w25", "w3", "w4"]}, {"id": "w_sling", "word": "スリング・リング", "desc": "魔術師たちが空間に光のポータル（扉）を開いて瞬間移動したり、別世界・別場所へ移動するための指輪。", "chars": [2, 29, 53, 54], "rel": ["w17", "w3", "w4"]}, {"id": "w_tva_prune", "word": "剪定（プルーニング）＆タイム・スリッパ", "desc": "分岐しすぎた時間軸や不要な存在を消去するTVAの処置と、時間軸を移動するための携帯デバイス。", "chars": [1, 60, 63, 28], "rel": ["w2", "w28", "w3"]}, {"id": "w_thunderbolts", "word": "サンダーボルツ*（ニューアベンジャーズ）", "desc": "政府や裏社会の事情を抱えたメンバーが集まったチーム。寄せ集めながらも結束力で戦い、新たなアベンジャーズとして動き出す。", "chars": [9, 15, 16, 17, 18, 19], "rel": ["w9", "w11", "w13", "w10", "w_avengers_team", "w_sentinel_void"]}, {"id": "w_f4_team", "word": "ファンタスティック・フォー（F4）", "desc": "別世界のヒーロー家族チーム。リード、スーザン、ジョニー、ベンの4人と息子フランクリンを中心に、宇宙や次元の脅威に立ち向かう。", "chars": [4, 5, 6, 7, 44], "rel": ["w6", "w7", "w8", "w5", "w4"]}, {"id": "w_xmen_team", "word": "X-MEN（エックスメン）", "desc": "ミュータントたちが集う別世界のヒーローチーム。プロフェッサーXやサイクロップス、ナイトクローラー、ビースト、ウルヴァリンらが所属。", "chars": [20, 22, 23, 24, 25, 26, 27, 28, 21], "rel": ["w19", "w18", "w_ada", "w_mag", "w_opt"]}, {"id": "w_avengers_team", "word": "アベンジャーズ", "desc": "地球や宇宙の危機に立ち向かう最強ヒーローチーム。初代メンバーからサム、ストレンジ、キャプテン・マーベル、シャン・チー、シュリらへと繋がる。", "chars": [0, 2, 8, 10, 11, 12, 14, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 41, 57, 58, 59, 62], "rel": ["w_vib", "w10", "w9", "w22", "w24", "w_thunderbolts"]}, {"id": "w_gotg_team", "word": "ガーディアンズ・オブ・ギャラクシー", "desc": "宇宙を飛び回るアウトローな仲間たち。ピーター・クイル、ロケット、グルート、ドラックス、マンティス、ネビュラ、ガモーラ、アダム・ウォーロックら。", "chars": [45, 46, 47, 48, 49, 50, 51, 52], "rel": ["w26", "w24", "w3"]}, {"id": "w_secret_wars", "word": "シークレット・ウォーズ", "desc": "マルチバース崩壊・インカージョンの先に待つとされるマーベルの超大型クライマックス概念。異なる世界のキャラや勢力が激突する。", "chars": [3, 63, 1, 2, 4, 20, 36, 44], "rel": ["w3", "w4", "w5", "w2", "w25"]}, {"id": "w_spider_verse", "word": "マルチバースのスパイダーマンたち", "desc": "平行世界ごとに存在するスパイダーマンたち。トム版、トビー版、アンドリュー版など別世界のヒーローが交差する象徴的存在。", "chars": [34, 2, 32, 55], "rel": ["w3", "w4", "w22", "w27"]}, {"id": "w_sentinel_void", "word": "セントリーの力とヴォイド", "desc": "100万人の太陽分の爆発力とも語られる圧倒的パワーと、その裏に潜む闇の化身ヴォイド。制御できるかどうかが最大の鍵。", "chars": [19, 9, 16, 17, 18], "rel": ["w_thunderbolts", "w9", "w11"]}];
+const W_MAP = Object.fromEntries(WIKI.map(w => [w.id, w]));
+
+const EPITHETS = {
+  0: '雷神マン',
+  1: 'マルチバースの神',
+  2: 'マジシャン',
+  3: 'ボス',
+  4: '宇宙忍者ゴームズ／からだのびーるまん',
+  5: 'スーザン',
+  6: 'ファイアーボーイ',
+  7: 'ガンロック',
+  8: '三代目キャプテンアメリカ',
+  9: '身体強化マン',
+  10: 'サイズ可変マン',
+  11: '腕輪マン',
+  12: 'ブラックなパンサー',
+  13: '足首パタパタマン',
+  14: 'アントウーマン',
+  15: 'エレーナパパ',
+  16: '元殺し屋的なの',
+  17: 'パチモンキャプテンアメリカ',
+  19: '最強二重人格マン',
+  20: '強すぎテレパスハゲジジイ',
+  21: '金属ジジイ',
+  26: '爆裂トランプマン',
+  27: '回復爪マン',
+  28: 'おしゃべりソルジャー',
+  29: '二枚目マジシャン',
+  30: '弓使い',
+  32: '機械マン',
+  33: '初代強いマン',
+  35: 'スーパーウーマン',
+  36: '悲しき獣',
+  37: '本当に機械マン',
+  38: 'アイアンマン亜種',
+  39: '空飛びマン',
+  40: '最新鋭原住民',
+  41: 'アントマンガール',
+  44: 'ゴームズとスージーの息子',
+  45: '実家帰省マン',
+  46: 'おしゃべりアライグマ',
+  47: '木',
+  48: '馬鹿すぎマン',
+  49: '触手ウーマン',
+  50: '青々ウーマン',
+  51: '緑ウーマン',
+  52: 'ほぼファイアーボーイ',
+  53: '平行世界ウーマン',
+  54: 'ミステリアス女',
+  55: '盲目マン',
+  56: '危険人物マン',
+  57: '光こねくり回しウーマン',
+  58: '弱めのホークアイ',
+  59: '光操りウーマン',
+  60: '時間管理マン',
+  61: 'つよガキ',
+  63: 'マルチバースの侵略者'
+};
+
+const TIERS = [
+  { key: 'SS', label: 'SSランク', sub: '神・チート級', cls: 't-ss', ids: [3, 63, 1, 19, 36, 44] },
+  { key: 'S',  label: 'Sランク',  sub: '世界破壊クラス', cls: 't-s',  ids: [0, 2, 5, 20, 21, 35] },
+  { key: 'A',  label: 'Aランク',  sub: '怪物・超人級', cls: 't-a',  ids: [6, 7, 10, 13, 27, 29, 31, 32, 34, 37, 52, 59] },
+  { key: 'B',  label: 'Bランク',  sub: '強化人間・能力者', cls: 't-b', ids: [4, 8, 9, 11, 12, 14, 15, 17, 18, 22, 23, 24, 25, 26, 28, 33, 38, 41, 43, 47, 48, 50, 51, 53, 57, 61] },
+  { key: 'C',  label: 'Cランク',  sub: '生身・テクニカル', cls: 't-c', ids: [16, 30, 39, 40, 42, 45, 46, 49, 54, 55, 56, 58, 60, 62] }
+];
+
+const FACTIONS = [
+  { title: '悪のボス＆要注意', ids: [3, 63, 19, 36, 44, 21] },
+  { title: 'ファンタスティック4', ids: [4, 5, 6, 7, 44] },
+  { title: 'ニューアベンジャーズ', ids: [9, 15, 16, 17, 18, 19] },
+  { title: 'アベンジャーズ系', ids: [0, 8, 10, 11, 12, 14, 30, 31, 32, 33, 34, 35, 37, 38, 39] },
+  { title: 'X-MEN＆ミュータント', ids: [20, 21, 22, 23, 24, 25, 26, 27, 28] },
+  { title: 'マルチバース＆宇宙組', ids: [63, 1, 2, 29, 45, 46, 47, 48, 49, 50, 51, 52, 53, 59, 60] }
+];
+
+const teamPics = [
+  "https://imageio.forbes.com/blogs-images/scottmendelson/files/2015/10/The-Avengers1.jpg?fit=bounds&format=jpg&height=900&width=1600",
+  "https://lb.atworkdaily.com/Thunderbolts_poster_ac5f82deaf.webp",
+  "https://www.fashion-press.net/img/news/117201/top.jpg",
+  "https://i.blogs.es/e1e8a1/x-men/840_560.jpeg",
+  "https://images4.alphacoders.com/131/thumb-1920-1316330.jpg",
+  "https://cdn.marvel.com/content/2x/mobius.jpg"
+];
+
+const TEAM_LINKS = [
+  [{ t: 2, rel: '対立・衝突' }, { t: 1, rel: '新世代チーム' }, { t: 3, rel: '別世界ヒーロー' }, { t: 4, rel: '共闘仲間' }],
+  [{ t: 0, rel: '本家チーム' }, { t: 2, rel: '共闘・別世界' }, { t: 3, rel: '別世界ヒーロー' }],
+  [{ t: 0, rel: '対立・衝突' }, { t: 1, rel: '共闘・別世界' }, { t: 5, rel: '監視対象' }],
+  [{ t: 0, rel: '対立・共闘' }, { t: 5, rel: '監視対象' }],
+  [{ t: 0, rel: '共闘仲間' }],
+  [{ t: 2, rel: '監視' }, { t: 3, rel: '監視' }, { t: 0, rel: '世界線管理' }]
+];
+
+const M = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let query = '';
+let rankFilter = '';
+let groupFilter = '';
+let sortMode = 'power_desc';
+let epithetMode = true;
+let picOnlyMode = false;
+let depth = history.state?.guideDepth || 0;
+
+function dispName(i, forceNormal = false) {
+  if (!forceNormal && epithetMode && EPITHETS[i]) return EPITHETS[i];
+  return C[i]?.[0] || '';
+}
+
+function toggleEpithetMode() {
+  epithetMode = !epithetMode;
+  const btn = document.getElementById('nameToggleBtn');
+  if (btn) {
+    btn.classList.toggle('on', epithetMode);
+    btn.textContent = epithetMode ? '二つ名：ON' : '二つ名：OFF';
+  }
+  render();
+}
+
+function togglePicOnly() {
+  picOnlyMode = !picOnlyMode;
+  document.body.classList.toggle('hide-labels', picOnlyMode);
+  const btn = document.getElementById('picOnlyBtn');
+  if (btn) {
+    btn.classList.toggle('on', picOnlyMode);
+    btn.textContent = picOnlyMode ? '画像のみ：ON' : '画像のみ：OFF';
+  }
+}
+
+function imgTag(i, lazy = false) {
+  const src = D.pics[i] || '';
+  return '<img ' + (lazy ? 'loading="lazy" ' : '') +
+    'referrerpolicy="no-referrer" data-id="' + i + '" alt="' + esc(C[i]?.[0] || '') +
+    '" src="' + esc(src) + '" onerror="onImgErr(this)">';
+}
+
+async function onImgErr(im) {
+  if (im.dataset.tried) { im.style.opacity = '0.25'; return; }
+  im.dataset.tried = '1';
+  const actor = D.actors[+im.dataset.id];
+  if (!actor) { im.style.opacity = '0.25'; return; }
+  try {
+    const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(actor.replaceAll(' ', '_')));
+    const j = await r.json();
+    if (j.thumbnail?.source) { im.src = j.thumbnail.source; return; }
+  } catch (e) {}
+  im.style.opacity = '0.25';
+}
+
+function inGroup(i, t) {
+  return C[i][2] === T[t][0] || (t === 3 && [21, 23, 26, 28].includes(i));
+}
+
+function picTile(id, subLabel = '', borderCls = '') {
+  return '<a class="pic-tile ' + borderCls + '" href="#c' + id + '">' +
+    imgTag(id, true) +
+    (subLabel ? '<small>' + esc(subLabel) + '</small>' : '') +
+    '<span>' + esc(dispName(id)) + '</span>' +
+  '</a>';
+}
+
+function renderCards(ids, isAllChars = false) {
+  if (!ids.length) return '<div style="padding:24px;text-align:center;color:var(--ink-sub);font-weight:900;">該当なし</div>';
+  return '<div class="char-grid">' + ids.map(i => {
+    const rk = D.ranks[i] || 1;
+    const ep = EPITHETS[i];
+    const useEp = !isAllChars && epithetMode && ep;
+    const mainTitle = useEp ? ep : C[i][0];
+    const subTop = useEp ? C[i][0] : ep;
+    return '<a class="char-card" href="#c' + i + '">' +
+      '<div class="thumb">' + imgTag(i, true) + '<span class="rk-badge">' + R_TAG[rk - 1] + '</span></div>' +
+      '<div class="c-body">' +
+        (subTop ? '<div class="c-ep">' + esc(subTop) + '</div>' : '') +
+        '<div class="c-name">' + esc(mainTitle) + '</div>' +
+        '<div class="c-sub">' + esc(C[i][2] || '—') + '</div>' +
+      '</div>' +
+    '</a>';
+  }).join('') + '</div>';
+}
+
+function getTierPriority(id) {
+  for (let idx = 0; idx < TIERS.length; idx++) {
+    const pos = TIERS[idx].ids.indexOf(id);
+    if (pos !== -1) return idx * 100 + pos;
+  }
+  return 9999;
+}
+
+function applyFilter() {
+  const res = document.getElementById('results');
+  if (!res) return;
+  const q = query.trim().toLowerCase();
+  const list = C.map((_, i) => i).filter(i => {
+    const okQ = !q || (C[i][0] + C[i][3] + C[i][1] + (EPITHETS[i] || '')).toLowerCase().includes(q);
+    const okR = !rankFilter || String(D.ranks[i]) === String(rankFilter);
+    const okG = groupFilter === '' || inGroup(i, +groupFilter);
+    return okQ && okR && okG;
+  });
+
+  if (sortMode === 'power_desc') {
+    list.sort((a, b) => ((D.ranks[b] || 1) - (D.ranks[a] || 1)) || (getTierPriority(a) - getTierPriority(b)) || (a - b));
+  } else if (sortMode === 'power_asc') {
+    list.sort((a, b) => ((D.ranks[a] || 1) - (D.ranks[b] || 1)) || (getTierPriority(b) - getTierPriority(a)) || (a - b));
+  } else if (sortMode === 'name_asc') {
+    list.sort((a, b) => C[a][0].localeCompare(C[b][0], 'ja'));
+  }
+
+  res.innerHTML = renderCards(list, true);
+}
+
+function autoLinkText(rawText, excludeUrl = '') {
+  const words = new Map();
+  C.forEach((c, idx) => {
+    const url = 'c' + idx;
+    if (url === excludeUrl) return;
+    if (c[0]) words.set(c[0], url);
+    if (EPITHETS[idx]) words.set(EPITHETS[idx], url);
+    if (c[3]) c[3].split('／').forEach(a => { if (a && a.length >= 2) words.set(a, url); });
+  });
+  WIKI.forEach(w => {
+    if (w.id === excludeUrl) return;
+    words.set(w.word, w.id);
+    w.word.split('／').forEach(part => { if (part.length >= 3) words.set(part, w.id); });
+  });
+  const extra = {
+    '初代キャプテンアメリカ': 'c33', '初代キャプテン': 'c33', 'アイアンマン': 'c32',
+    'ソー': 'c0', 'リード': 'c4', 'ゴームズ': 'c4', 'スージー': 'c5', 'スーザン': 'c5',
+    '悪魔博士': 'c3', 'ドクターストレンジ': 'c2', 'ドクタードゥーム': 'c3', 'ドゥーム': 'c3',
+    'ファイアーボーイ': 'c6', 'ワンダ': 'c36', 'インフィニティストーン': 'w24',
+    'マルチバース': 'w3', 'セレブロ': 'w18'
+  };
+  for (const [k, v] of Object.entries(extra)) {
+    if (v !== excludeUrl && !words.has(k)) words.set(k, v);
+  }
+  const pat = [...words.keys()].sort((a, b) => b.length - a.length)
+    .map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  if (!pat) return esc(rawText);
+  return esc(rawText).replace(new RegExp(pat, 'g'), m => {
+    const rawM = m.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    const target = words.get(rawM);
+    return target ? '<a href="#' + target + '">' + m + '</a>' : m;
+  });
+}
+
+const inlinePhotos = {
+  5: [['本気出せばこんなデケーやつを押し返せる', 64, 'ギャラクタス']],
+  19: [['こっちがやさしいボブ', 19, 'ボブ'], ['でこっちが邪悪なヴォイド。', 65, 'ヴォイド']],
+  31: [
+    ['こっちがブルース、', 66, 'ブルース'],
+    ['こっちがハルク、', 31, 'ハルク'],
+    ['これがスマートハルク（中間）。', 67, 'スマートハルク'],
+    ['がこんくらい重装備にしてやっと戦える。', 68, 'ハルクバスター']
+  ],
+  34: [
+    ['こいつも', 69, 'トビー版'],
+    ['こいつも、', 70, 'アンドリュー版'],
+    ['そしてこいつもスパイダーマン。', 34, 'トム版'],
+    ['東映版もちゃんとスパイダーマン。', 71, '東映版']
+  ]
+};
+
+function renderStory(i) {
+  const raw = C[i][1];
+  if (!inlinePhotos[i]) return '<div class="prose"><p>' + autoLinkText(raw, 'c' + i) + '</p></div>';
+  let cur = 0, out = '';
+  for (const [phrase, pid, lbl] of inlinePhotos[i]) {
+    const at = raw.indexOf(phrase, cur);
+    if (at < 0) continue;
+    out += '<p>' + autoLinkText(raw.slice(cur, at + phrase.length), 'c' + i) + '</p>' +
+      '<figure class="inline-fig">' + imgTag(pid, false) + '<figcaption>' + esc(lbl) + '</figcaption></figure>';
+    cur = at + phrase.length;
+  }
+  if (cur < raw.length) out += '<p>' + autoLinkText(raw.slice(cur), 'c' + i) + '</p>';
+  return '<div class="prose">' + out + '</div>';
+}
+
+function renderStoryBoard(isPage = false) {
+  const tag = isPage ? 'h1' : 'h2';
+  return `
+    <section class="panel">
+      <${tag} class="panel-title">30秒でわかる！観る前の超あらすじ</${tag}>
+      <div class="story-grid">
+        <div class="story-step">
+          <div class="step-cap"><span class="step-badge">1</span>ゴームズ夫妻の子供の前にドゥームが現れる</div>
+          <div class="step-row">
+            ${picTile(3, '', 'boss-bd')}
+            <div class="step-arrow">➡<small>狙う</small></div>
+            ${picTile(44, '', 'key-bd')}
+            ${picTile(4, '', 'ally-bd')}
+            ${picTile(5, '', 'ally-bd')}
+          </div>
+        </div>
+
+        <div class="story-step">
+          <div class="step-cap"><span class="step-badge">2</span>ストレンジもワンダも攫われた？</div>
+          <div class="step-row">
+            ${picTile(3, '', 'boss-bd')}
+            <div class="step-arrow">？<small>さらわれた？</small></div>
+            ${picTile(2, '', 'boss-bd')}
+            ${picTile(36, '', 'boss-bd')}
+            ${picTile(29, '', 'ally-bd')}
+          </div>
+        </div>
+
+        <div class="story-step">
+          <div class="step-cap"><span class="step-badge">3</span>平行世界（マルチバース）が衝突寸前！</div>
+          <div class="step-row">
+            ${picTile(1, '', 'key-bd')}
+            <div class="step-arrow">💥<small>衝突</small></div>
+            ${picTile(4, '', 'ally-bd')}
+            ${picTile(20, '', 'ally-bd')}
+          </div>
+        </div>
+
+        <div class="story-step">
+          <div class="step-cap"><span class="step-badge">4</span>新旧アベンジャーズ＆別世界ヒーロー総力戦</div>
+          <div class="step-row">
+            ${picTile(8, '', 'ally-bd')}
+            ${picTile(0, '', 'ally-bd')}
+            ${picTile(9, '', 'ally-bd')}
+            ${picTile(19, '', 'key-bd')}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderRankBoard(isPage = false) {
+  const tag = isPage ? 'h1' : 'h2';
+  let no = 0;
+  return `<${tag} class="sec-head">強さの目安ランキング（制作者による主観）</${tag}>` +
+    TIERS.map(t => {
+      const big = (t.key === 'SS' || t.key === 'S');
+      return '<section class="rank-tier">' +
+        '<div class="rank-tier-head"><span class="tier-tag ' + t.cls + '">' + esc(t.label) + '</span><span style="font-size:11px;color:var(--ink-sub);font-weight:800;">' + esc(t.sub) + '</span></div>' +
+        '<div class="' + (big ? 'rank-grid-big' : 'rank-grid-mid') + '">' +
+        t.ids.map(id => {
+          no++;
+          return '<a class="rank-tile" href="#c' + id + '">' +
+            (big ? '<span class="rank-no">#' + no + '</span>' : '') +
+            imgTag(id, true) +
+            '<span>' + esc(dispName(id)) + '</span>' +
+          '</a>';
+        }).join('') +
+        '</div></section>';
+    }).join('');
+}
+
+function renderHome() {
+  const mustIds = [3, 0, 1, 2, 4, 5, 8, 19, 20, 21, 34, 44];
+  return `
+    <section class="panel" style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--border);">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:24px;font-weight:900;color:#fff;">アベンジャーズ／ドゥームズデイ</h1>
+          <div style="font-size:13px;color:var(--ink-sub);font-weight:800;">ホーム</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-ui toggle-btn ${epithetMode ? 'on' : ''}" style="padding:12px 18px;font-size:13.5px;" onclick="toggleEpithetMode()">
+            ${epithetMode ? '二つ名：ON' : '二つ名：OFF'}
+          </button>
+          <button class="btn-ui toggle-btn ${picOnlyMode ? 'on' : ''}" style="padding:12px 18px;font-size:13.5px;" onclick="togglePicOnly()">
+            ${picOnlyMode ? '画像のみ：ON' : '画像のみ：OFF'}
+          </button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2);border-radius:var(--r-md);padding:14px;border-left:4px solid var(--red);">
+        <div style="font-size:14px;font-weight:900;color:#fff;margin-bottom:10px;">今回の大きな脅威と、物語の鍵を握る人たち</div>
+        <div class="tile-wrap">
+          ${picTile(3, 'ラスボス', 'boss-bd')}
+          ${picTile(44, '狙われる子', 'key-bd')}
+          ${picTile(2, '攫われた？', 'boss-bd')}
+          ${picTile(36, 'さらわれた？', 'boss-bd')}
+        </div>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      ${renderStoryBoard(false)}
+
+      <section class="panel" style="margin-bottom:0;">
+        <h2 class="panel-title">所属チーム</h2>
+        <div class="team-grid">
+          ${T.map(([name, desc], idx) =>
+            '<a class="team-card" href="#t' + idx + '"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(teamPics[idx]) + '" alt="' + esc(name) + '" onerror="onImgErr(this)"><div style="padding:14px;"><strong>' + esc(name) + '</strong><div class="c-sub">' + esc(desc) + '</div></div></a>'
+          ).join('')}
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:0;">
+        <h2 class="panel-title">作品を楽しむための用語・設定 Wiki（全${WIKI.length}語）</h2>
+        <div class="wiki-card-list">
+          ${WIKI.map(w => `
+            <a class="wiki-card" href="#${w.id}">
+              <strong>${esc(w.word)}</strong>
+              <p>${esc(w.desc)}</p>
+              <div class="wiki-mini-faces">${w.chars.slice(0, 6).map(cid => imgTag(cid, true)).join('')}</div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+
+    <div class="sec-head">その他のページへ</div>
+    <div class="menu-bar" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+      <a class="menu-btn" style="min-height:104px;padding:16px;" href="#factions">
+        <div class="m-top"><span class="m-dot" style="background:#ff3b6b;width:15px;height:15px;"></span><span class="m-num">VS・6陣営</span></div>
+        <strong style="font-size:17px;">全体勢力図</strong>
+      </a>
+      <a class="menu-btn" style="min-height:104px;padding:16px;" href="#must">
+        <div class="m-top"><span class="m-dot" style="background:var(--red);width:15px;height:15px;"></span><span class="m-num">${mustIds.length}人</span></div>
+        <strong style="font-size:17px;">まずはこの人</strong>
+      </a>
+      <a class="menu-btn" style="min-height:104px;padding:16px;" href="#chars">
+        <div class="m-top"><span class="m-dot" style="background:var(--green);width:15px;height:15px;"></span><span class="m-num">${C.length}人</span></div>
+        <strong style="font-size:17px;">全キャラ図鑑</strong>
+      </a>
+      <a class="menu-btn" style="min-height:104px;padding:16px;" href="#ranking">
+        <div class="m-top"><span class="m-dot" style="background:#9d4edd;width:15px;height:15px;"></span><span class="m-num">主観</span></div>
+        <strong style="font-size:17px;">最強ランキング</strong>
+      </a>
+    </div>
+  `;
+}
+function render() {
+  const h = location.hash.slice(1) || 'home';
+  const i = Number(h.slice(1));
+
+  let tab = 'home';
+  if (h === 'story') tab = 'story';
+  else if (h === 'factions') tab = 'factions';
+  else if (h === 'ranking') tab = 'ranking';
+  else if (h === 'chars' || h === 'must' || /^c\d+$/.test(h)) tab = 'chars';
+  else if (h === 'teams' || /^t\d+$/.test(h)) tab = 'teams';
+  else if (h === 'units' || W_MAP[h]) tab = 'units';
+
+  document.getElementById('navTabs').innerHTML = [
+    ['home', 'ホーム'], ['story', '超あらすじ'], ['factions', '勢力図'], ['chars', '人物'], ['teams', '所属'], ['ranking', 'ランキング'], ['units', '用語Wiki']
+  ].map(([k, lbl]) => '<a class="' + (tab === k ? 'active' : '') + '" href="#' + k + '">' + lbl + '</a>').join('');
+
+  document.getElementById('backBtn').hidden = (h === 'home');
+
+  if (h === 'home') {
+    M.innerHTML = renderHome();
+  } else if (h === 'story') {
+    M.innerHTML = renderStoryBoard(true);
+  } else if (h === 'factions') {
+    const clusters = [
+      { name: 'ファンタスティック4', href: '#t2', ids: [4, 5, 6, 7] },
+      { name: 'ニューアベンジャーズ', href: '#t1', ids: [9, 15, 16, 17, 18, 19] },
+      { name: 'アベンジャーズ＆魔法', href: '#t0', ids: [0, 2, 8, 10, 31, 34] },
+      { name: 'X-MEN＆TVA', href: '#t3', ids: [1, 20, 21, 22, 27, 60] }
+    ];
+    M.innerHTML = `
+      <section class="panel">
+        <h1 class="panel-title">全体勢力図</h1>
+        <div class="vs-layout">
+          <div class="side-box red-top">
+            <div class="side-label">ボス・標的・要注意</div>
+            <div class="tile-wrap">
+              ${picTile(3, '大ボス', 'boss-bd')}
+              ${picTile(44, '狙われてる', 'key-bd')}
+              ${picTile(2, '攫われた？', 'boss-bd')}
+              ${picTile(36, 'さらわれた？', 'boss-bd')}
+              ${picTile(63, '元・黒幕枠', '')}
+            </div>
+          </div>
+
+          <div class="vs-mid">VS</div>
+
+          <div class="side-box blue-top">
+            <div class="side-label">ヒーロー陣営</div>
+            ${clusters.map(cl => `
+              <div class="squad-sub">
+                <a class="squad-sub-title" href="${cl.href}">${esc(cl.name)} ▶</a>
+                <div class="tile-wrap">
+                  ${cl.ids.map(id => picTile(id, '', 'ally-bd')).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="faction-grid">
+          ${FACTIONS.map(f => `
+            <div class="faction-card">
+              <h3>${esc(f.title)}</h3>
+              <div class="tile-wrap">
+                ${f.ids.map(id => picTile(id)).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  } else if (h === 'ranking') {
+    M.innerHTML = renderRankBoard(true);
+  } else if (h === 'must') {
+    const mustIds = [3, 0, 1, 2, 4, 5, 8, 19, 20, 21, 34, 44];
+    M.innerHTML = '<h1 class="sec-head">まずは押さえておきたい重要キャラクター</h1>' + renderCards(mustIds);
+  } else if (h === 'chars') {
+    M.innerHTML = `
+      <div class="filter-bar" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+        <input id="qIn" placeholder="名前・二つ名で検索" value="${esc(query)}">
+        <select id="sSel">
+          <option value="power_desc"${sortMode === 'power_desc' ? ' selected' : ''}>並び順：強い順</option>
+          <option value="power_asc"${sortMode === 'power_asc' ? ' selected' : ''}>並び順：弱い順</option>
+          <option value="name_asc"${sortMode === 'name_asc' ? ' selected' : ''}>並び順：あいうえお順</option>
+          <option value="default"${sortMode === 'default' ? ' selected' : ''}>並び順：図鑑番号順</option>
+        </select>
+        <select id="rSel">
+          <option value="">強さランク</option>
+          ${R.map((x, j) => '<option value="' + (j + 1) + '"' + (rankFilter === String(j + 1) ? ' selected' : '') + '>' + R_TAG[j] + ' ' + esc(x) + '</option>').join('')}
+        </select>
+        <select id="gSel">
+          <option value="">すべての所属</option>
+          ${T.map(([x], j) => '<option value="' + j + '"' + (groupFilter === String(j) ? ' selected' : '') + '>' + esc(x) + '</option>').join('')}
+        </select>
+      </div>
+      <div id="results"></div>
+    `;
+    document.getElementById('qIn').oninput = e => { query = e.target.value; applyFilter(); };
+    document.getElementById('sSel').onchange = e => { sortMode = e.target.value; applyFilter(); };
+    document.getElementById('rSel').onchange = e => { rankFilter = e.target.value; applyFilter(); };
+    document.getElementById('gSel').onchange = e => { groupFilter = e.target.value; applyFilter(); };
+    applyFilter();
+  } else if (h === 'teams') {
+    M.innerHTML = '<h1 class="sec-head">所属チーム</h1><div class="team-grid">' +
+      T.map(([name, desc], idx) =>
+        '<a class="team-card" href="#t' + idx + '"><img referrerpolicy="no-referrer" src="' + esc(teamPics[idx]) + '" alt="' + esc(name) + '" onerror="onImgErr(this)"><div style="padding:12px;"><strong>' + esc(name) + '</strong><div class="c-sub">' + esc(desc) + '</div></div></a>'
+      ).join('') + '</div>';
+  } else if (h === 'units') {
+    M.innerHTML = `
+      <h1 class="sec-head">作品を楽しむための用語・設定 Wiki（全${WIKI.length}語）</h1>
+      <div class="filter-bar" style="grid-template-columns: 1fr;">
+        <input id="wIn" placeholder="用語・キャラ名で検索（例：アスガルド、TVA、超人血清…）">
+      </div>
+      <div id="wikiResults" class="wiki-card-list">
+        ${WIKI.map(w => `
+          <a class="wiki-card" href="#${w.id}">
+            <strong>${esc(w.word)}</strong>
+            <p>${esc(w.desc)}</p>
+            <div class="wiki-mini-faces">${w.chars.slice(0, 6).map(cid => imgTag(cid, true)).join('')}</div>
+          </a>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('wIn').oninput = e => {
+      const kw = e.target.value.trim().toLowerCase();
+      const filtered = WIKI.filter(w => {
+        const cNames = w.chars.map(cid => C[cid][0] + (EPITHETS[cid] || '')).join('');
+        return !kw || (w.word + w.desc + cNames).toLowerCase().includes(kw);
+      });
+      document.getElementById('wikiResults').innerHTML = filtered.length
+        ? filtered.map(w => `
+          <a class="wiki-card" href="#${w.id}">
+            <strong>${esc(w.word)}</strong>
+            <p>${esc(w.desc)}</p>
+            <div class="wiki-mini-faces">${w.chars.slice(0, 6).map(cid => imgTag(cid, true)).join('')}</div>
+          </a>
+        `).join('')
+        : '<div style="padding:24px;color:var(--ink-sub);font-weight:900;">該当なし</div>';
+    };
+  } else if (W_MAP[h]) {
+    const w = W_MAP[h];
+    const relTerms = (w.rel || []).map(id => W_MAP[id]).filter(Boolean);
+    M.innerHTML = `
+      <article class="sheet">
+        <div class="sheet-head">
+          <h1>${esc(w.word)}</h1>
+          <div class="meta-row"><a class="pill-link" href="#units">用語Wiki一覧へ</a></div>
+        </div>
+        <div class="prose"><p>${autoLinkText(w.desc, w.id)}</p></div>
+
+        <section class="sub-block">
+          <h2>関連するキャラクター（${w.chars.length}人）</h2>
+          <div class="tile-wrap">
+            ${w.chars.map(cid => picTile(cid)).join('')}
+          </div>
+        </section>
+
+        ${relTerms.length ? `
+          <section class="sub-block">
+            <h2>関連する用語・ワード</h2>
+            <div class="wiki-chips">
+              ${relTerms.map(rw => `<a class="wiki-chip" href="#${rw.id}">${esc(rw.word)}</a>`).join('')}
+            </div>
+          </section>
+        ` : ''}
+      </article>
+    `;
+  } else if (/^c\d+$/.test(h) && C[i]) {
+    const n = C[i];
+    const rk = D.ranks[i] || 1;
+    const ep = EPITHETS[i];
+    const primaryTitle = (epithetMode && ep) ? ep : n[0];
+    const secondaryTitle = (epithetMode && ep) ? n[0] : ep;
+
+    const charTerms = WIKI.filter(w => w.chars.includes(i));
+
+    const groups = [];
+    const seen = new Set();
+
+    const direct = [];
+    D.edges.filter(e => e[0] === i).forEach(([, j, rel]) => {
+      if (!seen.has('c' + j)) { seen.add('c' + j); direct.push({ id: j, rel }); }
+    });
+    if (direct.length) groups.push({ title: '直接のつながり', type: 'char', items: direct });
+
+    const teamsList = [];
+    T.forEach(([tName], j) => {
+      if (inGroup(i, j)) {
+        if (!seen.has('t' + j)) { seen.add('t' + j); teamsList.push({ t: j, rel: C[i][2] === tName ? '所属' : '関連' }); }
+        (TEAM_LINKS[j] || []).forEach(tl => {
+          if (!seen.has('t' + tl.t)) { seen.add('t' + tl.t); teamsList.push({ t: tl.t, rel: tl.rel }); }
+        });
+      }
+    });
+    if (teamsList.length) groups.push({ title: '所属・対立チーム', type: 'team', items: teamsList });
+
+    T.forEach(([tName], j) => {
+      if (inGroup(i, j)) {
+        const mates = [];
+        C.forEach((_, mIdx) => {
+          if (mIdx !== i && inGroup(mIdx, j) && !seen.has('c' + mIdx)) {
+            seen.add('c' + mIdx);
+            mates.push({ id: mIdx, rel: '' });
+          }
+        });
+        if (mates.length) groups.push({ title: tName + 'つながり', type: 'char', items: mates });
+      }
+    });
+
+    M.innerHTML = `
+      <article class="sheet">
+        <div class="sheet-head">
+          <h1>${esc(primaryTitle)}${secondaryTitle ? '<small>（' + esc(secondaryTitle) + '）</small>' : ''}</h1>
+          ${n[3] ? '<div class="c-sub">' + esc(n[3]) + '</div>' : ''}
+          <div class="meta-row">
+            <span class="pill-link" style="color:var(--yellow);">${R_TAG[rk - 1]} ${esc(R[rk - 1])}</span>
+            ${T.map(([tName], j) => inGroup(i, j) ? '<a class="pill-link" href="#t' + j + '">' + esc(tName) + '</a>' : '').join('')}
+          </div>
+        </div>
+
+        ${![19, 31, 34].includes(i) ? '<div class="photo-frame">' + imgTag(i) + '</div>' : ''}
+
+        ${renderStory(i)}
+
+        ${charTerms.length ? `
+          <section class="sub-block">
+            <h2>関連ワード・用語（Wiki）</h2>
+            <div class="wiki-chips">
+              ${charTerms.map(w => `<a class="wiki-chip" href="#${w.id}">${esc(w.word)}</a>`).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${groups.length ? `
+          <section class="sub-block">
+            <h2>関係図</h2>
+            ${groups.map(g => `
+              <div class="rel-group">
+                <div class="rel-group-label">${esc(g.title)}</div>
+                <div class="tile-wrap">
+                  ${g.type === 'team'
+                    ? g.items.map(it => `
+                      <a class="team-tile" href="#t${it.t}">
+                        <img loading="lazy" referrerpolicy="no-referrer" src="${esc(teamPics[it.t])}" alt="${esc(T[it.t][0])}">
+                        <small>${esc(it.rel)}</small>
+                        <span>${esc(T[it.t][0])}</span>
+                      </a>
+                    `).join('')
+                    : g.items.map(it => picTile(it.id, it.rel)).join('')
+                  }
+                </div>
+              </div>
+            `).join('')}
+          </section>
+        ` : ''}
+      </article>
+    `;
+  } else if (/^t\d+$/.test(h) && T[i]) {
+    const mem = C.map((_, k) => k).filter(k => inGroup(k, i));
+    const tLinks = TEAM_LINKS[i] || [];
+    M.innerHTML = `
+      <article class="sheet" style="margin-bottom:18px;">
+        <div class="sheet-head"><h1>${esc(T[i][0])}</h1><div class="c-sub">${mem.length}人</div></div>
+        <div class="photo-frame"><img referrerpolicy="no-referrer" src="${esc(teamPics[i])}" alt="${esc(T[i][0])}" onerror="onImgErr(this)"></div>
+        <div class="prose"><p>${autoLinkText(T[i][1])}</p></div>
+        ${tLinks.length ? `
+          <section class="sub-block">
+            <h2>関連・対立チーム</h2>
+            <div class="tile-wrap">
+              ${tLinks.map(tl => `
+                <a class="team-tile" href="#t${tl.t}">
+                  <img loading="lazy" referrerpolicy="no-referrer" src="${esc(teamPics[tl.t])}" alt="${esc(T[tl.t][0])}">
+                  <small>${esc(tl.rel)}</small>
+                  <span>${esc(T[tl.t][0])}</span>
+                </a>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+      </article>
+      <div class="sec-head">メンバー</div>
+      ${renderCards(mem)}
+    `;
+  } else {
+    location.hash = 'home';
+    return;
+  }
+  scrollTo(0, 0);
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.ctrlKey || e.metaKey || a.hash === location.hash) return;
+  e.preventDefault();
+  history.pushState({ guideDepth: ++depth }, '', a.hash);
+  render();
+});
+
+function goBack() {
+  if (depth > 0) history.back();
+  else location.hash = 'home';
+}
+
+window.addEventListener('popstate', () => { depth = history.state?.guideDepth || 0; render(); });
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
